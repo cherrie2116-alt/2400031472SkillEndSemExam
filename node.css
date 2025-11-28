@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <style>
+    /* Reset & Base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background-color: #f0f2f5;
+    }
+
+    /* Header */
+    header {
+      background-color: #1d4ed8;
+      color: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 1.5rem;
+    }
+    #menu-btn {
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Layout */
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      background-color: white;
+      width: 220px;
+      padding: 1rem;
+    }
+    aside nav a {
+      display: block;
+      padding: 0.5rem 0;
+      color: #1f2937;
+      text-decoration: none;
+      margin-bottom: 0.3rem;
+      border-radius: 4px;
+    }
+    aside nav a:hover {
+      background-color: #e0e7ff;
+    }
+    main {
+      flex: 1;
+      padding: 1rem;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .card {
+      background-color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #f3f4f6;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+      }
+      aside {
+        display: none;
+      }
+      #menu-btn {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Student Dashboard</h1>
+    <button id="menu-btn">☰</button>
+  </header>
+
+  <div class="dashboard">
+    <aside id="sidebar">
+      <nav>
+        <a href="#">Dashboard</a>
+        <a href="#">Courses</a>
+        <a href="#">Assignments</a>
+        <a href="#">Grades</a>
+        <a href="#">Profile</a>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="cards">
+        <div class="card">
+          <h3>Assignments</h3>
+          <p>3 pending</p>
+        </div>
+        <div class="card">
+          <h3>Courses</h3>
+          <p>5 enrolled</p>
+        </div>
+        <div class="card">
+          <h3>Grades</h3>
+          <p>Average: 88%</p>
+        </div>
+      </div>
+
+      <h3>Upcoming Assignments</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Assignment</th>
+            <th>Course</th>
+            <th>Due Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Essay on AI</td>
+            <td>Computer Science</td>
+            <td>Dec 5</td>
+          </tr>
+          <tr>
+            <td>Math Homework 7</td>
+            <td>Mathematics</td>
+            <td>Nov 30</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    menuBtn.addEventListener('click', () => {
+      sidebar.style.display = sidebar.style.display === 'block' ? 'none' : 'block';
+    });
+  </script>
+
+</body>
+</html>
